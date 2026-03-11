@@ -1,0 +1,208 @@
+/* ═══════════════════════════════════════════════════════
+   Market Pulse Bar — Premium Top Bar Widget
+   ═══════════════════════════════════════════════════════ */
+
+.pulseBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 22px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    transition: border-color 0.25s ease;
+}
+
+.pulseBar:hover {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ===== LEFT SECTION ===== */
+.leftSection {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Fear & Greed Mini */
+.fearGreedMini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 24px;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.fearGreedContent {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.fearGreedValue {
+    font-size: 18px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    line-height: 1;
+}
+
+.fearGreedLabel {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+}
+
+/* Coin Mini Cards */
+.coinMini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.coinMini:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+.coinIcon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.coinData {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.coinSymbol {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.coinPrice {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+}
+
+.coinChange {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 20px;
+}
+
+.coinChange.positive {
+    color: #00E676;
+    background: rgba(0, 200, 83, 0.12);
+}
+
+.coinChange.negative {
+    color: #ff5252;
+    background: rgba(239, 68, 68, 0.12);
+}
+
+/* ===== RIGHT SECTION ===== */
+.rightSection {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.statLabel {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+}
+
+.statValue {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.statValue.positive {
+    color: #00E676;
+}
+
+.statValue.negative {
+    color: #ff5252;
+}
+
+.statPercent {
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .pulseBar {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .leftSection {
+        flex-wrap: wrap;
+    }
+
+    .fearGreedMini {
+        border-right: none;
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .pulseBar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 16px;
+    }
+
+    .leftSection {
+        justify-content: space-between;
+    }
+
+    .rightSection {
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .statItem {
+        align-items: flex-start;
+    }
+}

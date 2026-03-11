@@ -1,0 +1,61 @@
+/* ═══════════════════════════════════════════════════════
+   Theme Toggle — Consistent with Topbar iconBtn style
+   ═══════════════════════════════════════════════════════ */
+
+.toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+.toggle:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.toggle:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.3);
+}
+
+/* Icon container */
+.icon {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.4);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+}
+
+.icon.active {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* Hover effect on active icon */
+.toggle:hover .icon.active {
+    color: var(--text-primary, #ffffff);
+}
+
+/* Subtle glow effect for sun icon in light mode */
+[data-theme="light"] .toggle:hover .icon.active {
+    color: #F59E0B;
+}
+
+/* Subtle glow effect for moon icon in dark mode */
+[data-theme="dark"] .toggle:hover .icon.active {
+    color: #818CF8;
+    filter: drop-shadow(0 0 5px rgba(129, 140, 248, 0.4));
+}

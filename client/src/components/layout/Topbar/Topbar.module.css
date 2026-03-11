@@ -1,0 +1,391 @@
+/* ═══════════════════════════════════════════════════════
+   Topbar — Premium Dashboard Header
+   Consistent with Sidebar and Profile design system
+   ═══════════════════════════════════════════════════════ */
+
+.topbar {
+    height: 70px;
+    background: linear-gradient(180deg, #020617 0%, rgba(2, 6, 23, 0.8) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    transition: all 0.3s ease;
+}
+
+/* ─── Left Section ─────────────────────────────────── */
+.leftSection {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.searchTrigger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 320px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.searchTrigger:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.searchTrigger:focus-visible {
+    outline: none;
+    border-color: #00E676;
+    box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.15);
+}
+
+.searchTrigger span {
+    flex: 1;
+    text-align: left;
+    letter-spacing: 0.01em;
+}
+
+/* ─── Actions Container ─────────────────────────────── */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+/* Wallet Balance Card */
+.balanceContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 6px 6px 6px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    transition: all 0.25s ease;
+}
+
+.balanceContainer:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.balanceIcon {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.balance {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.balanceLabel {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+}
+
+.balanceValue {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-primary, #ffffff);
+    letter-spacing: -0.01em;
+}
+
+/* Primary "Add Money" Action */
+.addMoneyBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: #00E676;
+    border: none;
+    border-radius: 9px;
+    color: #000;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 230, 118, 0.25);
+}
+
+.addMoneyBtn:hover {
+    background: #00C853;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 230, 118, 0.35);
+}
+
+.addMoneyBtn:active {
+    transform: translateY(0);
+}
+
+/* Zone Divider */
+.divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.06);
+    margin: 0 0.5rem;
+}
+
+/* ─── Controls Zone ────────────────────────────────── */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Notification & Toggle Container Style */
+.iconBtn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.iconBtn:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Mapping generic classes from JSX */
+.notificationBtn {
+    composes: iconBtn;
+}
+
+.notificationBadge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    background: #ff5252;
+    border: 2px solid #020617;
+    border-radius: 10px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(255, 82, 82, 0.3);
+}
+
+/* ─── Profile Button ───────────────────────────────── */
+.profileBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 4px;
+    padding-right: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.profileBtn:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 0.875rem;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    transition: all 0.25s ease;
+}
+
+.profileBtn:hover .avatar {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.45);
+}
+
+.chevron {
+    color: rgba(255, 255, 255, 0.2);
+    transition: transform 0.25s ease;
+}
+
+.profileBtn:hover .chevron {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.chevronOpen {
+    transform: rotate(180deg);
+}
+
+/* ─── Dropdowns ────────────────────────────────────── */
+.dropdownWrapper {
+    position: relative;
+}
+
+.dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    min-width: 240px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+    z-index: 100;
+    overflow: hidden;
+    animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdownHeader {
+    padding: 1rem 1.25rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.25);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dropdownItem {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.875rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.dropdownItem:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+    padding-left: 1.5rem;
+}
+
+.dropdownItem svg {
+    opacity: 0.5;
+    transition: opacity 0.2s ease;
+}
+
+.dropdownItem:hover svg {
+    opacity: 1;
+    color: #667eea;
+}
+
+.dropdownDivider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.05);
+    margin: 4px 0;
+}
+
+.dropdownEmpty {
+    padding: 2rem 1.25rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 0.875rem;
+}
+
+.notifMessage {
+    flex: 1;
+    font-weight: 500;
+}
+
+.notifTime {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Responsive ───────────────────────────────────── */
+@media (max-width: 1024px) {
+    .searchTrigger {
+        width: 240px;
+    }
+}
+
+@media (max-width: 850px) {
+    .balanceContainer {
+        padding: 5px 5px 5px 12px;
+    }
+
+    .balanceLabel {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .topbar {
+        padding: 0 1rem;
+    }
+
+    .balanceContainer,
+    .divider {
+        display: none;
+    }
+
+    .searchTrigger {
+        width: 40px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 10px;
+    }
+
+    .searchTrigger span {
+        display: none;
+    }
+
+    .actions {
+        gap: 0.75rem;
+    }
+}

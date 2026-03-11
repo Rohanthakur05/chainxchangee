@@ -1,0 +1,254 @@
+/* ═══════════════════════════════════════════════════════
+   Watchlist Panel — Dashboard Watchlist Widget
+   ═══════════════════════════════════════════════════════ */
+
+.panel {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+}
+
+.panel:hover {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.panelHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.panelTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.panelTitle h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.icon {
+    color: #f5a623;
+}
+
+.count {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+}
+
+.addBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    letter-spacing: 0.02em;
+}
+
+.addBtn:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+}
+
+/* ===== CONTENT ===== */
+.watchlistContent {
+    flex: 1;
+    min-height: 200px;
+}
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.emptyIcon {
+    color: var(--text-muted);
+    opacity: 0.3;
+}
+
+.emptyState p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.browseLink {
+    font-size: 13px;
+    font-weight: 500;
+    color: #667eea;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.browseLink:hover {
+    color: #a5b4fc;
+}
+
+/* ===== COIN LIST ===== */
+.coinList {
+    display: flex;
+    flex-direction: column;
+}
+
+.coinRow {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: background 0.2s ease;
+}
+
+.coinRow:last-child {
+    border-bottom: none;
+}
+
+.coinRow:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.coinInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.coinIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.coinDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.symbol {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+}
+
+.name {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.priceInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.price {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+}
+
+.change {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.change.positive {
+    color: #00E676;
+}
+
+.change.negative {
+    color: #ff5252;
+}
+
+.tradeBtn {
+    padding: 7px 16px;
+    background: rgba(102, 126, 234, 0.12);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    color: #a5b4fc;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    letter-spacing: 0.02em;
+}
+
+.tradeBtn:hover {
+    background: rgba(102, 126, 234, 0.2);
+    border-color: rgba(102, 126, 234, 0.35);
+    color: #c7d2fe;
+    transform: translateY(-1px);
+}
+
+/* ===== FOOTER ===== */
+.panelFooter {
+    padding: 12px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    display: flex;
+    justify-content: center;
+}
+
+.viewAll {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.viewAll:hover {
+    color: var(--text-primary);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+    .coinRow {
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+    }
+
+    .tradeBtn {
+        display: none;
+    }
+}
